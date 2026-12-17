@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Waterline • Live water study</title>
+    <style>{{STYLE}}</style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="eyebrow">
+            <svg viewBox="0 0 22 22" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M1 7Q5 3 11 7T21 7M1 12Q5 8 11 12T21 12M1 17Q5 13 11 17T21 17"/>
+            </svg>
+            Claude-Mem &nbsp;/&nbsp; WebGL
+          </div>
+          <h1>Waterline</h1>
+        </div>
+        <div class="meter idle">
+          <div class="fps"><i></i><span id="fps">Loading</span></div>
+          <span id="meta">960 × 540</span>
+        </div>
+      </header>
+
+      <figure>
+        <img id="source" src="{{PHOTO}}" alt="A developer with a laptop in an orange pool float.">
+        <canvas width="960" height="540" aria-label="Animated overhead pool scene"></canvas>
+        <button id="play" aria-label="Pause" disabled>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path class="pause" d="M4 2h4v16H4zm8 0h4v16h-4z"/>
+            <path class="play" d="M4 2l14 8-14 8Z"/>
+          </svg>
+        </button>
+        <div class="res">
+          <select id="res" aria-label="Render resolution" disabled>
+            <option value="640">360p</option>
+            <option value="960" selected>540p</option>
+            <option value="1280">720p</option>
+          </select>
+        </div>
+      </figure>
+
+      <div class="toolbar">
+        <div class="modes" role="group" aria-label="Inspect the effect">
+          <button disabled aria-pressed="false">Original</button>
+          <button disabled aria-pressed="false">Mask</button>
+          <button disabled aria-pressed="false">Refraction</button>
+          <button disabled aria-pressed="true">Live</button>
+        </div>
+        <div class="bar">
+          <label for="power">Waves</label>
+          <input id="power" type="range" value="100" min="0" max="100" disabled>
+          <output for="power" id="amount">100%</output>
+        </div>
+      </div>
+      <p id="note" role="status">Open this file in a WebGL browser to see the water move.</p>
+      <footer>
+        The meter counts animation frames submitted by this page. The display refresh rate
+        can limit this number. This study recreates only the opening water effect.
+      </footer>
+    </main>
+
+    <img id="mask" src="{{MASK}}" alt="" hidden>
+    <img id="waves" src="{{WAVES}}" alt="" hidden>
+    <script id="fragment" type="x-shader/x-fragment">{{SHADER}}</script>
+    <script>{{PLAYER}}</script>
+  </body>
+</html>
